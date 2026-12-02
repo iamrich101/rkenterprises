@@ -206,6 +206,21 @@ footer a{color:var(--gold);text-decoration:none}
   .slideshow-section.dark{padding:70px 60px}
 }
 
+/* ===== FEATURED WORK ===== */
+.work-grid{max-width:860px;margin:0 auto;display:grid;gap:22px}
+.work-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,168,83,.18);border-radius:16px;overflow:hidden;transition:all .3s}
+.work-card:hover{border-color:rgba(212,168,83,.45);transform:translateY(-3px);box-shadow:0 10px 34px rgba(0,0,0,.25)}
+.work-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 20px;border-left:3px solid var(--gold)}
+.work-name{font-size:1.1rem;font-weight:700;color:var(--gold);line-height:1.3}
+.work-loc{font-size:.72rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px}
+.work-photos{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.work-photos img{width:100%;height:270px;object-fit:cover;display:block}
+@media(min-width:769px){.work-photos img{height:320px}}
+@media(max-width:600px){
+  .work-photos{grid-template-columns:1fr}
+  .work-photos img{height:230px}
+}
+
 /* ===== SMALL PHONES ===== */
 @media(max-width:380px){
   .hero h1{font-size:1.6rem}
@@ -383,24 +398,53 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 </section>
 
-<!-- GALLERY SLIDESHOW -->
-<section class="slideshow-section dark">
+<!-- FEATURED WORK -->
+<section class="slideshow-section dark" id="work">
   <div class="section-title">
     <h2>Our <span class="accent">Work</span> in Action</h2>
-    <p>Professional painting by skilled craftsmen</p>
+    <p>Featured painting projects across Hyderabad</p>
   </div>
-  <div class="slideshow-wrap" id="gallerySlider">
-    <button class="slide-arrow prev" onclick="slideMove('gallery',-1)">&#10094;</button>
-    <img src="photos/gallery1.jpeg" class="active" alt="Interior painting">
-    <img src="photos/gallery2.jpeg" alt="Completed apartment project">
-    <img src="photos/gallery3.jpeg" alt="Professional painter at work">
-    <button class="slide-arrow next" onclick="slideMove('gallery',1)">&#10095;</button>
-    <div class="slide-caption">Quality Craftsmanship</div>
-  </div>
-  <div class="slide-dots" id="galleryDots">
-    <span class="active" onclick="slideTo('gallery',0)"></span>
-    <span onclick="slideTo('gallery',1)"></span>
-    <span onclick="slideTo('gallery',2)"></span>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-head">
+        <h3 class="work-name">Jain Pramukh Samrudhi</h3>
+        <span class="work-loc">Shamshabad</span>
+      </div>
+      <div class="work-photos">
+        <img src="photos/work1a.jpeg" alt="Jain Pramukh Samrudhi, Shamshabad — painting project" loading="lazy">
+        <img src="photos/work1b.jpeg" alt="Jain Pramukh Samrudhi, Shamshabad — painting project" loading="lazy">
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-head">
+        <h3 class="work-name">The World by DSR</h3>
+        <span class="work-loc">Jubilee Hills</span>
+      </div>
+      <div class="work-photos">
+        <img src="photos/work2a.jpeg" alt="The World by DSR, Jubilee Hills — painting project" loading="lazy">
+        <img src="photos/work2b.jpeg" alt="The World by DSR, Jubilee Hills — painting project" loading="lazy">
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-head">
+        <h3 class="work-name">Western Springs</h3>
+        <span class="work-loc">Kokapet</span>
+      </div>
+      <div class="work-photos">
+        <img src="photos/work3a.jpeg" alt="Western Springs, Kokapet — painting project" loading="lazy">
+        <img src="photos/work3b.jpeg" alt="Western Springs, Kokapet — painting project" loading="lazy">
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-head">
+        <h3 class="work-name">Fortune Waterfront</h3>
+        <span class="work-loc">Kukatpally</span>
+      </div>
+      <div class="work-photos">
+        <img src="photos/work4a.jpeg" alt="Fortune Waterfront, Kukatpally — painting project" loading="lazy">
+        <img src="photos/work4b.jpeg" alt="Fortune Waterfront, Kukatpally — painting project" loading="lazy">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -490,8 +534,7 @@ footer a{color:var(--gold);text-decoration:none}
 
 <script>
 const sliders={
-  hero:{el:document.getElementById('heroSlider'),dots:document.getElementById('heroDots'),idx:0,len:4,timer:null},
-  gallery:{el:document.getElementById('gallerySlider'),dots:document.getElementById('galleryDots'),idx:0,len:3,timer:null}
+  hero:{el:document.getElementById('heroSlider'),dots:document.getElementById('heroDots'),idx:0,len:4,timer:null}
 };
 function showSlide(k,i){
   const s=sliders[k],imgs=s.el.querySelectorAll('img'),dots=s.dots.querySelectorAll('span');
